@@ -4,7 +4,7 @@ A blob resource plugin for [Prova](https://github.com/prova-rs/prova): an S3-com
 store for proofs.
 
 It provisions an ephemeral [RustFS](https://github.com/rustfs/rustfs) container
-(`rustfs/rustfs:1.0.7`, pinned by digest), waits until it answers signed requests, and drives it
+(`rustfs/rustfs:1.0.7`), waits until it answers signed requests, and drives it
 over the S3 HTTP API with the host's `curl --aws-sigv4`. The client speaks plain S3, so it needs no
 client image and works against any S3-compatible server.
 
