@@ -1,6 +1,6 @@
 -- The prova-s3 proof suite: every exported client verb (make_bucket/put/get/list/remove), the
--- resource trio + credential extras, content fidelity through the stdin-piped put, and the
--- options surface (custom bucket + credentials) — all against a real MinIO container.
+-- resource trio + credential extras, content fidelity through the stdin-fed put, and the
+-- options surface (custom bucket + credentials) — all against a real RustFS container.
 -- Requires docker; skips otherwise.
 
 local blob = prova.fixture("s3", Scope.File, function(ctx)
@@ -50,7 +50,7 @@ prova.group("s3", { requires = { "docker" } }, function(g)
     local c = t:use(blob).client
     c:make_bucket("fresh")
     t:expect(c:list("fresh")):equals({})   -- exists and empty
-    c:make_bucket("fresh")                 -- --ignore-existing: no error on re-create
+    c:make_bucket("fresh")                 -- idempotent: no error on re-create
     c:put("fresh", "a.txt", "a")
     t:expect(c:list("fresh")):equals({ "a.txt" })
     c:remove("fresh", "a.txt")
@@ -69,8 +69,8 @@ prova.group("s3 with custom options", { requires = { "docker" } }, function(g)
     local r = t:use(custom)
     t:expect(r.access_key):equals("orgadmin")
     t:expect(r.secret_key):equals("orgsecret1")
-    -- The factory pre-created the custom default bucket; the client is aliased with the
-    -- custom credentials, so a round-trip proves both were plumbed through.
+    -- The factory pre-created the custom default bucket; the client signs with the custom
+    -- credentials and the server enforces them, so a round-trip proves both were plumbed through.
     r.client:put("artifacts", "build.log", "ok")
     t:expect(r.client:get("artifacts", "build.log")):equals("ok")
     t:expect(r.client:list("artifacts")):equals({ "build.log" })

@@ -3,7 +3,7 @@
 --- `local s3 = require("s3")`. prova syncs this into a project's `annotations/` so `require("s3")`
 --- resolves by module name. Keep in step with `../s3.lua`.
 
----A docker-exec S3 client (drives `mc` against the MinIO container).
+---An S3 client: signed S3 API requests through the host's `curl --aws-sigv4`.
 ---@class s3.Client
 local Client = {}
 
@@ -34,7 +34,7 @@ function Client:remove(bucket, key) end
 ---No-op; the container teardown reaps everything.
 function Client:close() end
 
----The provisioned S3 (MinIO): the trio plus the credentials the app under test needs to connect.
+---The provisioned S3 store (RustFS): the trio plus the credentials the app under test needs to connect.
 ---@class s3.Resource
 ---@field client s3.Client the client to drive object storage
 ---@field url string the S3 endpoint for the app under test
@@ -45,9 +45,9 @@ function Client:close() end
 ---@class s3
 local s3 = {}
 
----Provision an ephemeral S3-compatible store (MinIO) and return the resource. Teardown is tied to `ctx`.
+---Provision an ephemeral S3-compatible store (RustFS) and return the resource. Teardown is tied to `ctx`.
 ---@param ctx prova.Context
----@param opts { access_key?: string, secret_key?: string }?
+---@param opts { access_key?: string, secret_key?: string, bucket?: string, image?: string, tag?: string, timeout?: string }?
 ---@return s3.Resource
 function s3.container(ctx, opts) end
 

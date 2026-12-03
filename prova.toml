@@ -4,7 +4,7 @@
 [package]
 name        = "s3"
 entry       = "s3.lua"
-description = "S3-compatible object store (MinIO) — docker-exec over mc, zero native code"
+description = "S3-compatible object store (RustFS), driven over the S3 API by curl --aws-sigv4"
 license     = "MIT"
 
 # The range of prova versions this package is built against; a consumer is checked against it.

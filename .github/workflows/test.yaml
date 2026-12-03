@@ -16,7 +16,7 @@ jobs:
       - name: Run the plugin's self-test
         uses: prova-rs/run-action@v1
 
-      # prova is now on PATH — check the plugin conforms to the namespacing grammar.
+      # prova is now on PATH — check the package conforms to the namespacing grammar.
       - name: Lint the plugin
-        run: prova plugin lint *.lua
+        run: prova package lint s3.lua
 
