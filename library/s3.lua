@@ -1,5 +1,5 @@
 ---@meta s3
---- LuaCATS annotations for the `s3` Prova plugin — the consumer-facing contract for
+--- LuaCATS annotations for the `s3` Prova package — the consumer-facing contract for
 --- `local s3 = require("s3")`. prova syncs this into a project's `annotations/` so `require("s3")`
 --- resolves by module name. Keep in step with `../s3.lua`.
 

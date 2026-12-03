@@ -1,6 +1,6 @@
 # prova-s3
 
-A blob resource plugin for [Prova](https://github.com/prova-rs/prova): an S3-compatible object
+An object-store package for [Prova](https://github.com/prova-rs/prova): an S3-compatible object
 store for proofs.
 
 It provisions an ephemeral [RustFS](https://github.com/rustfs/rustfs) container
@@ -13,10 +13,10 @@ published, so the package moved to RustFS.
 
 ## Use it
 
-Declare the plugin in your `prova.toml`:
+Declare the package in your `prova.toml` (prova 0.30 or later):
 
 ```toml
-[plugins]
+[dependencies]
 s3 = "prova-rs/prova-s3@v1"   # org/repo shorthand (fetched, pinned, cached)
 ```
 
@@ -61,14 +61,26 @@ either through the app's API (black-box) or directly with the client here.
 
 ## Requirements
 
-Docker, and `curl` 7.75 or later on the host (for `--aws-sigv4`), at test time. Gate tests with `requires = { "docker" }` so they skip cleanly where the daemon
-is absent.
+Docker, and `curl` 7.75 or later on the host (for `--aws-sigv4`), at test time. Gate tests with
+`requires = { "docker" }` so they skip cleanly where the daemon is absent.
+
+## Design
+
+The package's contract lives in [`docs/design/contract.md`](docs/design/contract.md), declared as
+Prova's spec source in `prova.toml`. Each normative statement there carries a `<!-- claim: id -->`
+anchor, and each proof in `tests/` names the claims it proves with `covers`. CI fails if a claim
+has no passing proof, or a proof has no claim.
 
 ## Develop
 
 ```bash
-prova                       # runs tests/ against ./s3.lua (needs Docker)
-prova package lint s3.lua
+prova                      # run tests/ against ./s3.lua (needs Docker)
+prova package lint s3.lua  # check the namespacing grammar
+prova attest               # every claim proven by a proof that passed in the last run
+prova specs backfill       # every proof backed by a claim
 ```
+
+When you change the API, update the contract first, then the proof that covers the claim, then the
+code.
 
 MIT licensed.

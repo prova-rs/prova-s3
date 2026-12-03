@@ -1,6 +1,7 @@
 -- prova-s3 — an S3-compatible object store for proofs: an ephemeral RustFS server in a container,
 -- driven over the S3 HTTP API by the host's `curl --aws-sigv4` (curl 7.75 or later). No native code
 -- and no client image: the client speaks plain S3, so it works against any S3-compatible server.
+-- Its contract is docs/design/contract.md.
 --
 --   local s3 = require("s3")
 --   local blob = s3.container(ctx)                     -- { client, url, container, access_key, secret_key }
