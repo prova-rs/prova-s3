@@ -9,7 +9,7 @@ license     = "MIT"
 
 # The range of prova versions this package is built against; a consumer is checked against it.
 [requires]
-prova = ">= 0.16"
+prova = ">= 0.30"
 
 [run]
 proofs = ["tests"]
