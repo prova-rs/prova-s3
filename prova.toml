@@ -9,7 +9,7 @@ license     = "MIT"
 
 # The range of prova versions this package is built against; a consumer is checked against it.
 [requires]
-prova = ">= 0.30.16"   # runs a `name:tag@sha256:...` image reference as written
+prova = ">= 0.30"
 
 [run]
 proofs = ["tests"]

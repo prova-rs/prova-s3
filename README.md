@@ -4,7 +4,7 @@ An object-store package for [Prova](https://github.com/prova-rs/prova): an S3-co
 store for proofs.
 
 It provisions an ephemeral [RustFS](https://github.com/rustfs/rustfs) container
-(`rustfs/rustfs:1.0.7`, pinned by digest), waits until it answers signed requests, and drives it
+(`rustfs/rustfs:1.0.7`), waits until it answers signed requests, and drives it
 over the S3 HTTP API with the host's `curl --aws-sigv4`. The client speaks plain S3, so it needs no
 client image and works against any S3-compatible server.
 
@@ -13,7 +13,7 @@ published, so the package moved to RustFS.
 
 ## Use it
 
-Declare the package in your `prova.toml` (prova 0.30.16 or later):
+Declare the package in your `prova.toml` (prova 0.30 or later):
 
 ```toml
 [dependencies]
@@ -56,10 +56,8 @@ either through the app's API (black-box) or directly with the client here.
 
 - `bucket`: the default bucket, created before the resource is returned. Default `prova`.
 - `access_key`, `secret_key`: default `minioadmin` / `minioadmin`.
-- `image`, `tag`, `timeout`: the `prova.containerized` options. To run another image, pass a whole
-  `image` (with `tag` if that image names none). `tag` alone is refused, because the default
-  image is pinned by digest. Another S3 server works only if it takes the same credential
-  variables (`RUSTFS_ACCESS_KEY`, `RUSTFS_SECRET_KEY`) and port 9000.
+- `image`, `tag`, `timeout`: the `prova.containerized` options. Another S3 server works only if
+  it takes the same credential variables (`RUSTFS_ACCESS_KEY`, `RUSTFS_SECRET_KEY`) and port 9000.
 
 ## Requirements
 
