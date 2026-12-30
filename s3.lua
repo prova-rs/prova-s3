@@ -91,11 +91,10 @@ end
 
 local s3 = prova.containerized{
   name = "s3",
-  -- RustFS 1.0.7 (amd64/arm64 index sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c).
-  -- Pinned by tag only: prova 0.30.15 pulls `image:tag` and rejects a `tag@digest` reference.
-  -- `opts.image` / `opts.tag` override it.
-  image = "rustfs/rustfs",
-  tag = "1.0.7",
+  -- RustFS 1.0.7, pinned by its amd64/arm64 index digest. prova >= 0.30.16 runs `name:tag@sha256:...`
+  -- exactly as written. No separate `tag`: prova refuses a tag beside a digest, so to run another
+  -- version pass a whole `opts.image` (with `opts.tag` if that image names no tag).
+  image = "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
   port = 9000, timeout = "60s",
   env = function(opts)
     return {

@@ -14,9 +14,13 @@ specs backfill` fails on a proof that no claim backs.
 five fields: `client`, `url`, `container`, `access_key` and `secret_key`.
 
 <!-- claim: default-image -->
-The object store is RustFS, from the `rustfs/rustfs:1.0.7` image. `opts.image` and `opts.tag`
-override it; another server must read `RUSTFS_ACCESS_KEY` and `RUSTFS_SECRET_KEY` and listen on
-port 9000.
+The object store is RustFS, from the `rustfs/rustfs:1.0.7` image pinned by digest: the container
+runs `rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c`.
+
+<!-- claim: image-options -->
+`opts.image` replaces the default image; `opts.tag` applies to an `opts.image` that names no tag.
+Another server must read `RUSTFS_ACCESS_KEY` and `RUSTFS_SECRET_KEY` and listen on port 9000.
+`opts.tag` without `opts.image` is refused, because the default names a digest.
 
 <!-- claim: ready-when-returned -->
 `container` returns a server that is ready, with the default bucket already created: the first
