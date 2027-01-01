@@ -48,11 +48,34 @@ prova.test("container returns the resource, ready, with the default bucket", {
   t:expect(r.client:list("prova")):equals({})
 end)
 
-prova.test("the default image is rustfs/rustfs:1.0.7", {
+local PINNED = "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+
+prova.test("the default image is rustfs/rustfs:1.0.7, pinned by digest", {
   requires = DOCKER,
   covers = { C .. "default-image" },
 }, function(t)
-  t:expect(t:use(blob).container:run({ "rustfs", "--version" })):contains("rustfs 1.0.7")
+  local r = t:use(blob)
+  t:expect(r.container:run({ "rustfs", "--version" })):contains("rustfs 1.0.7")
+  -- Docker records the reference the container was created from, exactly as written.
+  local ref = shell.run({ "docker", "inspect", "-f", "{{.Config.Image}}", r.container.id })
+  t:expect((ref.stdout:gsub("%s+$", ""))):equals(PINNED)
+end)
+
+prova.test("opts.image replaces the pinned default; opts.tag alone is refused beside its digest", {
+  requires = DOCKER,
+  covers = { C .. "image-options" },
+}, function(t)
+  -- A whole opts.image replaces the default; opts.tag applies to an image that names no tag.
+  local other = s3.container(t, { image = "rustfs/rustfs", tag = "1.0.7" })
+  local ref = shell.run({ "docker", "inspect", "-f", "{{.Config.Image}}", other.container.id })
+  t:expect((ref.stdout:gsub("%s+$", ""))):equals("rustfs/rustfs:1.0.7")
+  t:expect(other.client:list("prova")):equals({})
+
+  -- opts.tag without opts.image lands beside the default's digest, and prova refuses it, naming both.
+  local ok, err = pcall(s3.container, t, { tag = "1.0.6" })
+  t:expect(ok):is_false()
+  t:expect(tostring(err)):contains("1.0.6")
+  t:expect(tostring(err)):contains("sha256:69bd3c4d")
 end)
 
 prova.test("an app on the host reaches the S3 API at url with the credentials", {
